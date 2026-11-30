@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0056A6" />
+    <meta name="description" content="Explorez et enregistrez vos bières préférées." />
+    <title>BrewMaster</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>Votre carnet de dégustation</p>
+        <h1>BrewMaster</h1>
+        <p>Explorez les bières et gardez votre sélection disponible hors ligne.</p>
+      </header>
+
+      <p id="statut" role="status" aria-live="polite"></p>
+
+      <section id="vue-library" aria-labelledby="titre-library" hidden>
+        <div class="section-heading">
+          <h2 id="titre-library" tabindex="-1">Mes bières</h2>
+          <div class="actions">
+            <button id="actualiser" type="button">Actualiser depuis le catalogue</button>
+            <button id="aleatoire" type="button">Découvrir une bière</button>
+            <button id="ouvrir-ajout" type="button">Ajouter une bière</button>
+          </div>
+        </div>
+        <form id="recherche-form" role="search">
+          <label for="recherche-nom">Rechercher dans le catalogue en ligne</label>
+          <input id="recherche-nom" name="name" autocomplete="off" />
+          <button type="submit">Rechercher</button>
+        </form>
+        <section id="catalogue" aria-label="Bières enregistrées"></section>
+      </section>
+
+      <section id="vue-ajout" aria-labelledby="titre-ajout" hidden>
+        <h2 id="titre-ajout" tabindex="-1">Ajouter une bière</h2>
+        <form id="ajout-form">
+          <label for="biere-nom">Nom</label>
+          <input id="biere-nom" name="name" required autocomplete="off" />
+
+          <label for="biere-description">Description</label>
+          <textarea id="biere-description" name="description" rows="3"></textarea>
+
+          <label for="biere-abv">Alcool (%)</label>
+          <input id="biere-abv" name="abv" type="number" min="0" step="0.1" />
+
+          <label for="biere-ibu">IBU</label>
+          <input id="biere-ibu" name="ibu" type="number" min="0" step="1" />
+
+          <div class="actions">
+            <button type="submit">Enregistrer sur cet appareil</button>
+            <button id="annuler-ajout" class="secondary" type="button">Retour à mes bières</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        <button id="install" type="button" hidden>Installer BrewMaster</button>
+        <span id="etat-reseau" aria-live="polite"></span>
+      </footer>
+    </main>
+  </body>
+</html>
